@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="AI Agent 架构师作品集：企业级电商智能体平台 BM 的六层架构、运行时、编排、经营决策、能力市场与评测门禁。">
+<meta name="theme-color" content="#2F5D8C">
+<title>杨楷 · AI Agent 架构师｜项目作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232F5D8C'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='sans-serif' fill='white'%3EBM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">YK</div>
+      <div class="brand-name">杨楷 · AI Agent 架构师
+        <span class="brand-role">ARCHITECTURE PORTFOLIO</span>
+      </div>
+    </div>
+    <img class="partner" src="assets/brand/partner-badge.svg" alt="福客 AI × 淘天 联合研发标识">
+    <button class="navtoggle" type="button" aria-expanded="false" aria-controls="toc">项目目录 ▾</button>
+  </div>
+</header>
+
+<nav class="toc-wrap" aria-label="项目目录">
+  <div class="toc" id="toc">
+    <a href="#overview">总览</a>
+    <a href="#relation">产品关系</a>
+    <a href="#diagram-00">00 项目群总架构</a>
+    <a href="#diagram-01">01 AgentCore</a>
+    <a href="#diagram-02">02 FlowEngine</a>
+    <a href="#diagram-03">03 CommerceBrain</a>
+    <a href="#diagram-04">04 CapabilityHub</a>
+    <a href="#diagram-05">05 DataOps × EvalOps</a>
+  </div>
+</nav>
+
+<main class="shell">
+
+  <!-- ============ Hero ============ -->
+  <section class="card hero" id="overview">
+    <div class="eyebrow">SELECTED WORK · 2026</div>
+    <h1>把模型的<em>不确定性</em>，关进确定性的架构护栏里</h1>
+    <p>企业级电商智能体平台 BM 的六张架构图与项目拆解。一套内核支撑两种交付形态：自建形态掌控运行时全栈，嵌入形态只交付能力、证据与协议。产品北极星是让 10 人团队干出 50–100 人的生意。</p>
+    <div class="hero-meta">
+      <span class="tag">AI 架构师 / 平台架构与核心研发</span>
+      <span class="tag">2026.03 — 至今</span>
+      <span class="tag">运行时 · 编排 · 能力市场 · 数据可信</span>
+      <span class="tag">跨平台：淘宝天猫 / 抖音 / 京东 / 小红书</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">6 层</div><div class="l">平台分层</div></div>
+      <div class="stat"><div class="v">2 形态</div><div class="l">自建 / 嵌入</div></div>
+      <div class="stat"><div class="v">22</div><div class="l">第三方平台 SSO 适配</div></div>
+      <div class="stat"><div class="v">5,566</div><div class="l">后端回归测试项</div></div>
+      <div class="stat"><div class="v">0</div><div class="l">越权 / 上线事故</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 产品关系 ============ -->
+  <section class="card section" id="relation">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>00.5</em>先分清三层关系</h2><span class="hint">面试第一张图 · 口述版</span></div>
+    <p class="lead">生意管家是<b>对外产品</b>（与淘天联合开发），BM 是<b>跨平台同步开发的内部内核</b>。前者受平台底座约束，后者必须跨平台可移植。我的位置在 BM 内核，并把内核能力以可嵌入资产的形式供给生意管家。</p>
+    <div class="relations">
+      <div class="rel"><div class="k">对外产品</div><h4>生意管家</h4><p>与淘天联合研发。商家侧「全建制数字员工团队」；福客交付数字员工、电商专家、技能与 SOP、数据连接器与品牌外壳。</p></div>
+      <div class="rel"><div class="k">内部内核</div><h4>BM</h4><p>福客自建：运行时、编排、能力市场、数据与质量。一套内核供多平台复用、内部验证与快速试错。</p></div>
+      <div class="rel"><div class="k">平台接入</div><h4>跨平台适配</h4><p>淘宝天猫、抖音、京东、小红书等。身份适配 22 个平台；取数适配层强制标记模拟源；流程 DSL 编译器归一。</p></div>
+    </div>
+    <div class="tradeoff"><b>一句话：</b>生意管家是「卖出去的那支团队」，BM 是「造这支团队的内核」。</div>
+  </section>
+
+  <!-- ============ 00 总架构 ============ -->
+  <section class="card section" id="diagram-00">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>00</em>项目群总架构</h2><span class="hint">六层分层 · 主流程 / 回评治理</span></div>
+    <p class="lead">经营目标 → 计划 → 编排 → 运行时 → 能力 / 外部系统：<b>六层分层</b>，实线走主流程，虚线走回评与治理。外部写入一律经能力适配层，不进入模型可改写范围。</p>
+    <figure class="figure">
+      <div class="figure-frame" data-title="00 项目群总架构">
+        <img data-src="assets/img/preview/00-overview.webp"
+             data-full="assets/img/full/00-overview.svg"
+             alt="00 项目群总架构" width="1600" height="1170" loading="lazy">
+      </div>
+      <figcaption class="fig-caption"><span><b>架构图 01 / 06</b> · 六层分层与双通道闭环</span><span>点击图片放大 · 支持全屏查看</span></figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="point"><h4>双形态交付</h4><p>自建形态掌控运行时全栈；嵌入形态只交付 Skill / MCP / Connector 与证据账本，挂进平台侧 harness。</p></div>
+      <div class="point"><h4>受控写边界</h4><p>模型只产候选 ActionPlan，不直接执行。高风险动作必须人工确认，外部写经能力适配层并回执对账。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 01 AgentCore ============ -->
+  <section class="card section" id="diagram-01">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>01</em>BM AgentCore｜智能体运行时</h2><span class="hint">一套运行时，两种形态都能装</span></div>
+    <p class="lead">自建形态下要能管住权限、进度与成本；嵌入形态下运行时是别人的，只能保证「能力被调用的那一刻」是干净、可算、可追的。<b>上下文按层装配、工具边界决定步数、状态与产物分离</b>是三根支柱。</p>
+    <figure class="figure">
+      <div class="figure-frame" data-title="01 BM AgentCore｜智能体运行时">
+        <img data-src="assets/img/preview/01-agentcore.webp"
+             data-full="assets/img/full/01-agentcore.svg"
+             alt="01 AgentCore 智能体运行时架构图" width="1600" height="1170" loading="lazy">
+      </div>
+      <figcaption class="fig-caption"><span><b>架构图 02 / 06</b> · 上下文装配 / Harness 闭环 / 状态分离</span><span>点击图片放大 · 支持全屏查看</span></figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="point"><h4>上下文按层装配</h4><p>历史 / Memory / 检索 / Skills / Workspace 五层各自预算，越权资料在 gate 层剔除。单步注入 18k → 9.6k（-47%），命中率不降。</p></div>
+      <div class="point"><h4>前缀稳定换缓存</h4><p>System Prompt、工具定义、技能清单固定顺序前置。缓存命中 41% → 68%，单任务成本 0.62 → 0.41 元（-34%）。</p></div>
+      <div class="point"><h4>工具边界决定步数</h4><p>执行器统一 Schema / 超时 / 重试 / 降级 / 拒绝，失败标准化回填。步数 9.4 → 6.1（-35%），异常未处置 6.8% → 2.1%。</p></div>
+      <div class="point"><h4>状态与产物分离</h4><p>Checkpoint 存计算状态、Workspace 存交付物、Trace 存轨迹，Token 按 Agent / 工具 / 模型三层归集，断点续跑 100%。</p></div>
+    </div>
+    <div class="tradeoff"><b>取舍：</b>不让模型决定重试与权限，宁可多一次编排层校验。</div>
+  </section>
+
+  <!-- ============ 02 FlowEngine ============ -->
+  <section class="card section" id="diagram-02">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>02</em>BM FlowEngine｜智能任务编排</h2><span class="hint">一套画布 · 两套引擎</span></div>
+    <p class="lead">天猫用阿里 DSL，自有版本用 BM 画布，历史还有存量 SOP。三家 DSL 不能各写一套引擎——<b>自研编译器归一 + 版本冻结 + 双引擎</b>是被交付形态逼出来的架构选择。</p>
+    <figure class="figure">
+      <div class="figure-frame" data-title="02 BM FlowEngine｜智能任务编排平台">
+        <img data-src="assets/img/preview/02-flowengine.webp"
+             data-full="assets/img/full/02-flowengine.svg"
+             alt="02 FlowEngine 智能任务编排架构图" width="1600" height="1170" loading="lazy">
+      </div>
+      <figcaption class="fig-caption"><span><b>架构图 03 / 06</b> · 编译归一 / 版本冻结 / 双引擎 / A2A</span><span>点击图片放大 · 支持全屏查看</span></figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="point"><h4>编译器归一</h4><p>Canvas / Graphon / 原业务流程 / 阿里 DSL → 同一中间表示，结构 / 契约 / 依赖三重校验，54 类校验码。编译 P95 4.2s → 0.8s，无效图 0 进生产。</p></div>
+      <div class="point"><h4>版本冻结</h4><p>revision 乐观并发 + 发布快照（子流程版本、资源引用、配置摘要），运行只绑发布版本。37 个发布版本 0 回滚。</p></div>
+      <div class="point"><h4>双引擎并存</h4><p>新流程走 Graphon，历史 SOP 走 Legacy 适配器，语义各自保留。一次通过率 58% → 86%，单流程迁移 2 人日 → 0.5 人日。</p></div>
+      <div class="point"><h4>A2A 服务化</h4><p>Agent Card + JSON-RPC 支持下发、流式、取消、幂等，16 态映射标准态。外部接入 3 人日 → 0.5 人日。</p></div>
+    </div>
+    <div class="tradeoff"><b>取舍：</b>自动恢复只覆盖只读 DAG（12 次 / 平均 40s / 重复写 0），含外部写入的交人工确认。</div>
+  </section>
+
+  <!-- ============ 03 CommerceBrain ============ -->
+  <section class="card section" id="diagram-03">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>03</em>BM CommerceBrain｜经营决策平台</h2><span class="hint">SOP 变成可执行的长周期计划</span></div>
+    <p class="lead">新品从立项到打爆 21 天，中间有预算确认、素材补充、人工审批；模型每轮都可能「顺手」跳步。解法是<b>目标 / 计划 / 执行分权</b>：模型只出分析与建议，计划层持目标与阶段约束。</p>
+    <figure class="figure">
+      <div class="figure-frame" data-title="03 BM CommerceBrain｜电商经营决策平台">
+        <img data-src="assets/img/preview/03-commercebrain.webp"
+             data-full="assets/img/full/03-commercebrain.svg"
+             alt="03 CommerceBrain 经营决策平台架构图" width="1600" height="1170" loading="lazy">
+      </div>
+      <figcaption class="fig-caption"><span><b>架构图 04 / 06</b> · 目标分权 / 状态机 / 阶段门禁 / 人工接管</span><span>点击图片放大 · 支持全屏查看</span></figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="point"><h4>SOP 落成状态机</h4><p>计划 6 态、任务 16 态、触发器 5 类。跨会话续跑 62% → 100%，21 / 14 天不断档。</p></div>
+      <div class="point"><h4>门禁只推阶段不授权动作</h4><p>预算确认、材料补充、前置任务进准入。阶段按期率 71% → 93%，越级 0 次。</p></div>
+      <div class="point"><h4>人工接管是设计</h4><p>需确认的停在 waiting_human，不硬猜。接管率 34% → 12%，建议直接执行 0 次，重复交付 1.8 份/计划 → 0。</p></div>
+      <div class="point"><h4>一份数多专家共用</h4><p>冻结数据与引用范围，共享同店同窗口快照。数值冲突 2.3 处/10 份 → 0。</p></div>
+    </div>
+    <div class="tradeoff"><b>验收：</b>21 天 / 14 天全链路，后端 241 + 前端 150 通过。目标变更影响面 12 个流程 → 1 个计划。</div>
+  </section>
+
+  <!-- ============ 04 CapabilityHub ============ -->
+  <section class="card section" id="diagram-04">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>04</em>BM CapabilityHub｜能力资产与开放集成</h2><span class="hint">能力资产化，才装得进别人的底座</span></div>
+    <p class="lead">嵌入形态下不掌控运行时，能交付的只有「能力」——所以技能必须像软件包一样<b>有版本、有依赖、有授权、可回滚</b>。八类资产共用一套模型，新增类型 0 张新表。</p>
+    <figure class="figure">
+      <div class="figure-frame" data-title="04 BM CapabilityHub｜企业能力资产与开放集成">
+        <img data-src="assets/img/preview/04-capabilityhub.webp"
+             data-full="assets/img/full/04-capabilityhub.svg"
+             alt="04 CapabilityHub 能力资产架构图" width="1600" height="1170" loading="lazy">
+      </div>
+      <figcaption class="fig-caption"><span><b>架构图 05 / 06</b> · 八类资产 / 技能门禁 / 授权前置 / 协议抽象</span><span>点击图片放大 · 支持全屏查看</span></figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="point"><h4>技能四道校验 + 候选冻结</h4><p>ZIP → 结构 / Schema / 依赖 / 版本摘要；员工按版本发布，统一契约 37 endpoint / 43 operation。复用率 38% → 64%，上架 5 人日 → 0.5 人日。</p></div>
+      <div class="point"><h4>授权前置</h4><p>资源版本 + 摘要 + CapabilityGrant，Skill Loader / MCP / ACP 各进宿主。越权 0 次，粒度到资源版本。</p></div>
+      <div class="point"><h4>三种协议一套抽象</h4><p>MCP / ACP / Connector 封装协议差异，对上层统一 Tool Schema。新接一套系统 2 人日 → 0.5 人日，编排层 0 改动。</p></div>
+      <div class="point"><h4>对外可管</h4><p>token TTL 可配、按应用 QPS 限流、接口白名单、停用即拒，独立错误码。超频 100% 前置拦截。</p></div>
+    </div>
+    <div class="tradeoff"><b>取舍：</b>授权做在市场侧，多一次查询，换能力上线不发版。</div>
+  </section>
+
+  <!-- ============ 05 DataOps × EvalOps ============ -->
+  <section class="card section" id="diagram-05">
+    <div class="sec-head"><span class="sec-bar"></span><h2><em>05</em>DataOps × EvalOps｜数据可信与发布门禁</h2><span class="hint">嵌入形态下，证据只能自己攒</span></div>
+    <p class="lead">平台侧对话过程拿不到，只能抓「它调我们的那一刻」；所以每个数字都必须自带来源、口径与证据，否则商家不信、平台也不认。<b>事实层前移 + 分层评测 + 发布门禁</b>构成最后一道护栏。</p>
+    <figure class="figure">
+      <div class="figure-frame" data-title="05 BM DataOps × EvalOps｜数据可信与发布门禁">
+        <img data-src="assets/img/preview/05-dataops-evalops.webp"
+             data-full="assets/img/full/05-dataops-evalops.svg"
+             alt="05 DataOps 与 EvalOps 架构图" width="1600" height="1170" loading="lazy">
+      </div>
+      <figcaption class="fig-caption"><span><b>架构图 06 / 06</b> · 可信事实 / 证据链 / 分层评测 / 门禁</span><span>点击图片放大 · 支持全屏查看</span></figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="point"><h4>数值只能来自事实</h4><p>8 组 / 33 度量 / 9 维度，每组强制主维度，缺维度不生成事实；模型只引事实 ID，数值由程序渲染。事实覆盖率 100%。</p></div>
+      <div class="point"><h4>三路同源 + 封存快照</h4><p>规范化 JSON 的 SHA-256 固定。取数 3 → 1、等待 42s → 14s（-67%），冲突 0 例。</p></div>
+      <div class="point"><h4>五类反例 + 三值判定</h4><p>伪造 / 过期 / 缺失 / 不兼容 / 周期错位，42 条用例进拒绝路径；缺数据判 unknown 不判 0。带错数字的报告 0 份外发。</p></div>
+      <div class="point"><h4>发布门禁</h4><p>make all = Ruff + 格式 + mypy + pytest；971 个测试文件、4 worker × 独立 PG。增量 12 分钟 → 90 秒，拦截 6 个候选，事故 0 起。</p></div>
+    </div>
+    <div class="tradeoff"><b>验收：</b>后端 5,566 / 77 · 前端 1,946 · PG 216 / 3；全量 96 → 38 分钟。定位故障从小时级 → 分钟级，回归裁剪 40%。</div>
+  </section>
+
+  <div class="foot">
+    <b>杨楷 · AI Agent 架构师</b>　|　六张架构图均为矢量原图，点击可放大与全屏　|　页面为纯静态，无登录、无后端依赖
+  </div>
+</main>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="架构图放大查看">
+  <div class="lb-inner" id="lb-stage">
+    <button class="lb-close" id="lb-close" type="button" aria-label="关闭">×</button>
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <span id="lb-title"></span>
+      <button class="lb-btn" id="lb-full" type="button">⛶ 全屏查看</button>
+      <span style="opacity:.62">按 Esc 关闭</span>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
